@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../Detective/Dominio.csproj" />
+  <Project Path="../WebApplication1/WebApplication1.csproj" Id="b879cd3d-7677-4e3d-9c19-ad4199e0609d" />
+  <Project Path="Consola.csproj" />
+</Solution>
