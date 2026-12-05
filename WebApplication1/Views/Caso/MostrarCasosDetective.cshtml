@@ -1,0 +1,23 @@
+@using Dominio
+@model List<Caso>
+
+<h2>Mis casos asignados</h2>
+
+<table border="1">
+    <tr>
+        <td>ID</td>
+        <td>NOMBRE</td>
+        <td>DESCRIPCION</td>
+        <td>ESTADO</td>
+    </tr>
+
+    @foreach (Caso c in Model)
+    {
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Nombre</td>
+            <td>@c.Descripcion</td>
+            <td>@c.Estado</td>
+        </tr>
+    }
+</table>

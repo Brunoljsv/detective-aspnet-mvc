@@ -1,0 +1,12 @@
+@using Dominio
+@model Investigador
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+<h2>Mi Perfil</h2>
+<table class="table table-bordered">
+    <tr><th>Nombre</th><td>@Model.Nombre</td></tr>
+    <tr><th>Correo electronico</th><td>@Model.Mail</td></tr>
+    <tr><th>Rol</th><td>@Model.Rol</td></tr>
+</table>
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary">Volver al inicio</a>

@@ -1,0 +1,36 @@
+@using Dominio
+@model List<Caso>
+
+<h2>Todos los casos</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>NOMBRE</th>
+            <th>DESCRIPCIÓN</th>
+            <th>ESTADO</th>
+            <th>ACCIONES</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (Caso c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.Nombre</td>
+                <td>@c.Descripcion</td>
+                <td>@c.Estado</td>
+                <td>
+                    <a asp-controller="Caso"
+                       asp-action="Detalles"
+                       asp-route-id="@c.Id"
+                       class="btn btn-primary">
+                        Ver detalles
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

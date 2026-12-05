@@ -1,0 +1,27 @@
+﻿
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<h2>Iniciar sesión</h2>
+
+<form asp-controller="Usuario" asp-action="Login" method="post">
+
+    <div>
+        <label>Correo electrónico:</label>
+        <input type="email" name="mail" required />
+    </div>
+
+    <div>
+        <label>Contraseña:</label>
+        <input type="password" name="pass" required />
+    </div>
+
+    <button type="submit">Ingresar</button>
+
+
+</form>
+@if (ViewBag.msg != null)
+{
+    <p>@ViewBag.msg</p>
+}

@@ -1,0 +1,34 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+
+    string mail = Context.Session.GetString("Mail");
+    string rol = Context.Session.GetString("Rol");
+}
+
+<h2>Bienvenido al Sistema de Investigaciones</h2>
+
+@if (mail != null)
+{
+    <p>Usuario: @mail</p>
+    <p>Rol: @rol</p>
+
+    @if (rol == "DETECTIVE")
+    {
+        <h3>Panel de Detective</h3>
+        <p>Desde el menú podés consultar tus casos y los sospechosos.</p>
+    }
+
+    @if (rol == "FISCAL")
+    {
+        <h3>Panel de Fiscal</h3>
+        <p>Desde el menú podés registrar casos y consultar sus detalles.</p>
+    }
+}
+else
+{
+    <p>Iniciá sesión para acceder al sistema.</p>
+
+    <a asp-controller="Usuario" asp-action="Login">
+        Iniciar sesión
+    </a>
+}

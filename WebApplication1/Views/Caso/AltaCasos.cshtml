@@ -1,0 +1,59 @@
+﻿@using Dominio
+
+@{
+    ViewData["Title"] = "Alta de Caso";
+}
+
+<h2>Alta de Caso</h2>
+
+@if (ViewBag.msg != null)
+{
+    <p>@ViewBag.msg</p>
+}
+
+<form asp-controller="Caso" asp-action="AltaCaso" method="post">
+
+    <label>Nombre del Caso:</label><br />
+    <input type="text" name="nombre" required />
+    <br /><br />
+
+    <label>Descripción:</label><br />
+    <input type="text" name="descripcion" required />
+    <br /><br />
+
+    <label>Estado:</label><br />
+    <input type="checkbox" name="estado" value="true" />
+    <label>Activo</label>
+    <br /><br />
+
+    <label>Sospechoso:</label><br />
+    <select name="cedulaSospechoso" required>
+        <option value="">Seleccione un sospechoso</option>
+
+        @foreach (Sospechoso s in ViewBag.Sospechosos)
+        {
+            <option value="@s.Cedula">
+                @s.Nombre - @s.Cedula
+            </option>
+        }
+    </select>
+    <br /><br />
+
+    <label>Detective:</label><br />
+    <select name="mailDetective" required>
+        <option value="">Seleccione un detective</option>
+
+        @foreach (Investigador i in ViewBag.Detectives)
+        {
+            <option value="@i.Mail">
+                @i.Nombre - @i.Mail
+            </option>
+        }
+    </select>
+    <br /><br />
+
+    <button type="submit" class="btn btn-primary">
+        Registrar Caso
+    </button>
+
+</form>

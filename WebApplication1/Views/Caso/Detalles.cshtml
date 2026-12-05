@@ -1,0 +1,31 @@
+﻿@using Dominio
+@model Caso
+@{
+    ViewData["Title"] = "Detalles del caso";
+}
+<h2>Detalles del caso</h2>
+<table class="table table-bordered">
+    <tr><th>ID</th><td>@Model.Id</td></tr>
+    <tr><th>Nombre</th><td>@Model.Nombre</td></tr>
+    <tr><th>Descripcion</th><td>@Model.Descripcion</td></tr>
+    <tr><th>Estado</th><td>@(Model.Estado ? "Activo" : "Inactivo")</td></tr>
+    <tr><th>Sospechoso</th><td>@(Model.Sospechoso != null ? Model.Sospechoso.Nombre : "Sin asignar")</td></tr>
+    <tr><th>Detective</th><td>@(Model.Investigador != null ? Model.Investigador.Nombre : "Sin asignar")</td></tr>
+    <tr><th>Peso total de evidencias</th><td>@Model.CalcularPesoTotal()</td></tr>
+</table>
+<h3>Evidencias</h3>
+@if (Model.Evidencias != null && Model.Evidencias.Count > 0)
+{
+    <ul>
+        @foreach (Evidencia e in Model.Evidencias)
+        {
+            <li>@e.ToString() (peso: @e.calcularPeso())</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No hay evidencias cargadas.</p>
+}
+<p><strong>Recomendacion de imputacion:</strong> @Model.ObtenerRecomendacion()</p>
+<a asp-controller="Caso" asp-action="MostrarCasosFiscal">Volver a todos los casos</a>

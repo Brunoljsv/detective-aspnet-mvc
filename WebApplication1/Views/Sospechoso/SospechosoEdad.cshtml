@@ -1,0 +1,39 @@
+﻿@using Dominio
+@model List<Sospechoso>
+
+<h2>Todos los sospechosos</h2>
+
+<form asp-controller="Sospechoso"
+      asp-action="MostrarTodosLosSospechososPorEdad"
+      method="get">
+
+    <label>Mostrar sospechosos mayores de:</label><br>
+    <input type="number" name="edad" min="0" /><br>
+    <button type="submit">Buscar</button>
+</form>
+
+<br>
+
+@if (ViewBag.msg != null)
+{
+    <p>@ViewBag.msg</p>
+}
+
+<table border="1">
+    <tr>
+        <td>NOMBRE</td>
+        <td>CEDULA</td>
+        <td>FECHA NACIMIENTO</td>
+        <td>ANTECEDENTES</td>
+    </tr>
+
+    @foreach (Sospechoso s in Model)
+    {
+        <tr>
+            <td>@s.Nombre</td>
+            <td>@s.Cedula</td>
+            <td>@s.FechaNacimiento.ToShortDateString()</td>
+            <td>@(s.Antecedente ? "Sí" : "No")</td>
+        </tr>
+    }
+</table>
